@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Arbriza — Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f5f2ed;
+  --bg-dark: #111010;
+  --text: #111010;
+  --text-muted: #7a7570;
+  --accent: #c8a96e;
+  --accent-dark: #a8843f;
+  --white: #ffffff;
+  --border: #e0dbd3;
+  --font-display: 'DM Serif Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--accent); color: var(--white); }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: var(--font-body); }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px; border-radius: 100px;
+  font-family: var(--font-body); font-size: 0.95rem; font-weight: 500;
+  letter-spacing: 0.01em; transition: all 0.25s ease; cursor: pointer;
+}
+.btn--primary { background: var(--text); color: var(--white); }
+.btn--primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+.btn--ghost { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+.btn--ghost:hover { border-color: var(--text); transform: translateY(-2px); }
+.btn--full { width: 100%; justify-content: center; }
+
+.section-tag {
+  display: inline-block; font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent-dark); margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400; line-height: 1.15; color: var(--text); margin-bottom: 48px;
+}
+.section-title em { font-style: italic; color: var(--accent-dark); }
+
+/* NAVBAR */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 6vw; transition: all 0.3s ease;
+}
+.navbar--scrolled {
+  background: rgba(245,242,237,0.92); backdrop-filter: blur(12px);
+  padding: 16px 6vw; border-bottom: 1px solid var(--border);
+}
+.navbar__logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; }
+.navbar__logo span { color: var(--accent-dark); }
+.navbar__links { display: flex; align-items: center; gap: 36px; list-style: none; }
+.navbar__links a { font-size: 0.9rem; font-weight: 400; color: var(--text-muted); transition: color 0.2s; }
+.navbar__links a:hover { color: var(--text); }
+.navbar__cta {
+  background: var(--text) !important; color: var(--white) !important;
+  padding: 10px 22px; border-radius: 100px;
+  font-size: 0.85rem !important; font-weight: 500 !important; transition: background 0.2s !important;
+}
+.navbar__cta:hover { background: var(--accent-dark) !important; }
+.navbar__burger { display: none; flex-direction: column; gap: 5px; padding: 4px; }
+.navbar__burger span { display: block; width: 24px; height: 1.5px; background: var(--text); transition: all 0.3s ease; transform-origin: center; }
+.navbar__burger span.open:nth-child(1) { transform: rotate(45deg) translate(4px,4px); }
+.navbar__burger span.open:nth-child(2) { opacity: 0; }
+.navbar__burger span.open:nth-child(3) { transform: rotate(-45deg) translate(4px,-4px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+  padding: 140px 6vw 80px; position: relative; overflow: hidden;
+}
+.hero__bg-text {
+  position: absolute; right: -2vw; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-display); font-size: clamp(120px,20vw,280px);
+  font-weight: 400; color: transparent; -webkit-text-stroke: 1px var(--border);
+  user-select: none; pointer-events: none; letter-spacing: -0.04em; line-height: 1;
+  animation: floatBg 8s ease-in-out infinite;
+}
+@keyframes floatBg {
+  0%,100% { transform: translateY(-50%) translateX(0); }
+  50% { transform: translateY(-52%) translateX(-10px); }
+}
+.hero__content { max-width: 760px; animation: fadeUp 0.8s ease both; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+.hero__eyebrow { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 20px; }
+.hero__title { font-family: var(--font-display); font-size: clamp(2.8rem,6vw,5rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 24px; }
+.hero__title em { font-style: italic; color: var(--accent-dark); }
+.hero__subtitle { font-size: 1.1rem; color: var(--text-muted); max-width: 520px; line-height: 1.7; margin-bottom: 40px; font-weight: 300; }
+.hero__actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero__marquee { position: absolute; bottom: 32px; left: 0; right: 0; overflow: hidden; white-space: nowrap; border-top: 1px solid var(--border); padding-top: 20px; }
+.hero__marquee span { display: inline-block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); animation: marquee 20s linear infinite; padding-right: 20px; }
+@keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-33.33%); } }
+
+/* SERVICIOS */
+.servicios { padding: 120px 6vw; background: var(--white); }
+.servicios__grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 0; border: 1px solid var(--border); }
+.service-card { padding: 40px 36px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); transition: background 0.3s ease; position: relative; overflow: hidden; }
+.service-card::before { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform 0.3s ease; }
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover { background: #faf8f5; }
+.service-card__top { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
+.service-card__num { font-family:var(--font-display); font-size:1.1rem; color:var(--accent-dark); font-style:italic; }
+.service-card__tag { font-size:0.7rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); border:1px solid var(--border); padding:4px 10px; border-radius:100px; }
+.service-card__title { font-family:var(--font-display); font-size:1.5rem; font-weight:400; margin-bottom:14px; line-height:1.2; }
+.service-card__desc { font-size:0.9rem; color:var(--text-muted); line-height:1.7; font-weight:300; }
+.service-card__arrow { margin-top:28px; font-size:1.2rem; color:var(--accent-dark); transition:transform 0.2s; }
+.service-card:hover .service-card__arrow { transform: translateX(6px); }
+
+/* PORTAFOLIO */
+.portafolio { padding: 120px 6vw; background: var(--bg); }
+.portafolio__grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-bottom:32px; }
+.proyecto-card { border-radius:16px; overflow:hidden; border:1px solid var(--border); transition:transform 0.3s ease,box-shadow 0.3s ease; cursor:pointer; }
+.proyecto-card:hover { transform:translateY(-6px); box-shadow:0 20px 48px rgba(0,0,0,0.1); }
+.proyecto-card__image { height:220px; background:var(--card-color,#2d4a3e); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.proyecto-card__image::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,0.05) 0%,transparent 60%); }
+.proyecto-card__placeholder span { font-family:var(--font-display); font-size:5rem; color:rgba(255,255,255,0.22); font-style:italic; }
+.proyecto-card__info { padding:20px 24px; background:var(--white); }
+.proyecto-card__cat { font-size:0.72rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-dark); }
+.proyecto-card__title { font-family:var(--font-display); font-size:1.2rem; font-weight:400; margin-top:4px; }
+.portafolio__note { text-align:center; font-size:0.8rem; color:var(--text-muted); font-style:italic; }
+
+/* CONTACTO */
+.contacto { padding:120px 6vw; background:var(--bg-dark); color:var(--white); }
+.contacto .section-tag { color:var(--accent); }
+.contacto .section-title { color:var(--white); margin-bottom:24px; }
+.contacto__inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+.contacto__text { color:rgba(255,255,255,0.55); line-height:1.7; font-weight:300; margin-bottom:40px; font-size:1rem; }
+.contacto__details { display:flex; flex-direction:column; gap:12px; }
+.contacto__link { color:var(--accent); font-size:0.95rem; transition:opacity 0.2s; }
+.contacto__link:hover { opacity:0.7; }
+.form { display:flex; flex-direction:column; gap:20px; }
+.form__group { display:flex; flex-direction:column; gap:8px; }
+.form__group label { font-size:0.8rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:rgba(255,255,255,0.5); }
+.form__group input, .form__group textarea { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:14px 18px; font-family:var(--font-body); font-size:0.95rem; color:var(--white); transition:border-color 0.2s,background 0.2s; resize:vertical; }
+.form__group input::placeholder, .form__group textarea::placeholder { color:rgba(255,255,255,0.3); }
+.form__group input:focus, .form__group textarea:focus { outline:none; border-color:var(--accent); background:rgba(255,255,255,0.09); }
+.contacto .btn--primary { background:var(--accent); color:var(--bg-dark); font-weight:600; }
+.contacto .btn--primary:hover { background:var(--accent-dark); }
+.form__success { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:16px; padding:60px 40px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:16px; }
+.form__success-icon { font-size:2.5rem; color:var(--accent); }
+.form__success h3 { font-family:var(--font-display); font-size:1.6rem; font-weight:400; }
+.form__success p { color:rgba(255,255,255,0.5); }
+
+/* FOOTER */
+.footer { background:#0a0909; padding:32px 6vw; border-top:1px solid rgba(255,255,255,0.06); }
+.footer__inner { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+.footer__logo { font-family:var(--font-display); font-size:1.2rem; color:var(--white); }
+.footer__logo span { color:var(--accent); }
+.footer__copy { font-size:0.8rem; color:rgba(255,255,255,0.35); }
+.footer__links a { font-size:0.85rem; color:rgba(255,255,255,0.4); transition:color 0.2s; }
+.footer__links a:hover { color:var(--accent); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar__links {
+    position:fixed; top:0; left:0; right:0; bottom:0; background:var(--bg);
+    flex-direction:column; justify-content:center; gap:32px;
+    transform:translateX(100%); transition:transform 0.35s ease; z-index:99;
+  }
+  .navbar__links.open { transform:translateX(0); }
+  .navbar__links a { font-size:1.2rem !important; color:var(--text) !important; }
+  .navbar__burger { display:flex; z-index:110; }
+  .portafolio__grid { grid-template-columns:1fr; }
+  .contacto__inner { grid-template-columns:1fr; gap:48px; }
+  .servicios__grid { grid-template-columns:1fr; }
+  .footer__inner { flex-direction:column; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#inicio" class="navbar__logo">arbriza<span>.</span></a>
+  <ul class="navbar__links" id="navLinks">
+    <li><a href="#inicio" onclick="closeMenu()">Inicio</a></li>
+    <li><a href="#servicios" onclick="closeMenu()">Servicios</a></li>
+    <li><a href="#portafolio" onclick="closeMenu()">Portafolio</a></li>
+    <li><a href="#contacto" onclick="closeMenu()">Contacto</a></li>
+    <li><a href="#contacto" class="navbar__cta" onclick="closeMenu()">Hablemos</a></li>
+  </ul>
+  <button class="navbar__burger" id="burger" onclick="toggleMenu()" aria-label="Menú">
+    <span id="b1"></span>
+    <span id="b2"></span>
+    <span id="b3"></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero__bg-text" aria-hidden="true">WEB</div>
+  <div class="hero__content">
+    <p class="hero__eyebrow">Diseño &amp; Desarrollo Web</p>
+    <h1 class="hero__title">
+      Sitios que <em>convierten</em><br />
+      visitas en clientes.
+    </h1>
+    <p class="hero__subtitle">
+      Creamos experiencias digitales modernas, rápidas y a medida
+      para negocios que quieren destacar online.
+    </p>
+    <div class="hero__actions">
+      <a href="#portafolio" class="btn btn--primary">Ver nuestro trabajo</a>
+      <a href="#contacto" class="btn btn--ghost">Hablar con nosotros</a>
+    </div>
+  </div>
+  <div class="hero__marquee" aria-hidden="true">
+    <span>Diseño Web · Desarrollo · Branding Digital · UX/UI · Optimización · </span>
+    <span>Diseño Web · Desarrollo · Branding Digital · UX/UI · Optimización · </span>
+    <span>Diseño Web · Desarrollo · Branding Digital · UX/UI · Optimización · </span>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <div class="section-header">
+    <span class="section-tag">Lo que hacemos</span>
+    <h2 class="section-title">Nuestros <em>servicios</em></h2>
+  </div>
+  <div class="servicios__grid">
+    <div class="service-card">
+      <div class="service-card__top">
+        <span class="service-card__num">01</span>
+        <span class="service-card__tag">Conversión</span>
+      </div>
+      <h3 class="service-card__title">Landing Pages</h3>
+      <p class="service-card__desc">Páginas enfocadas en convertir visitantes en clientes, diseñadas para impactar desde el primer scroll.</p>
+      <div class="service-card__arrow">→</div>
+    </div>
+    <div class="service-card">
+      <div class="service-card__top">
+        <span class="service-card__num">02</span>
+        <span class="service-card__tag">Branding</span>
+      </div>
+      <h3 class="service-card__title">Sitios Corporativos</h3>
+      <p class="service-card__desc">Presencia digital profesional que transmite confianza y refuerza la identidad de tu empresa.</p>
+      <div class="service-card__arrow">→</div>
+    </div>
+    <div class="service-card">
+      <div class="service-card__top">
+        <span class="service-card__num">03</span>
+        <span class="service-card__tag">E-commerce</span>
+      </div>
+      <h3 class="service-card__title">Tiendas Online</h3>
+      <p class="service-card__desc">E-commerce funcionales, rápidos y fáciles de gestionar para que vendas sin complicaciones.</p>
+      <div class="service-card__arrow">→</div>
+    </div>
+    <div class="service-card">
+      <div class="service-card__top">
+        <span class="service-card__num">04</span>
+        <span class="service-card__tag">Diseño</span>
+      </div>
+      <h3 class="service-card__title">Diseño UI/UX</h3>
+      <p class="service-card__desc">Interfaces intuitivas y atractivas centradas en la experiencia del usuario final.</p>
+      <div class="service-card__arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAFOLIO -->
+<section class="portafolio" id="portafolio">
+  <div class="section-header">
+    <span class="section-tag">Proyectos</span>
+    <h2 class="section-title">Nuestro <em>trabajo</em></h2>
+  </div>
+  <div class="portafolio__grid">
+    <div class="proyecto-card" style="--card-color:#2d4a3e">
+      <div class="proyecto-card__image"><div class="proyecto-card__placeholder"><span>R</span></div></div>
+      <div class="proyecto-card__info">
+        <span class="proyecto-card__cat">Landing Page</span>
+        <h3 class="proyecto-card__title">Restaurante La Mesa</h3>
+      </div>
+    </div>
+    <div class="proyecto-card" style="--card-color:#3a3060">
+      <div class="proyecto-card__image"><div class="proyecto-card__placeholder"><span>E</span></div></div>
+      <div class="proyecto-card__info">
+        <span class="proyecto-card__cat">Sitio Corporativo</span>
+        <h3 class="proyecto-card__title">Estudio Jurídico Rojas</h3>
+      </div>
+    </div>
+    <div class="proyecto-card" style="--card-color:#7a3535">
+      <div class="proyecto-card__image"><div class="proyecto-card__placeholder"><span>T</span></div></div>
+      <div class="proyecto-card__info">
+        <span class="proyecto-card__cat">E-commerce</span>
+        <h3 class="proyecto-card__title">Tienda Bloom</h3>
+      </div>
+    </div>
+    <div class="proyecto-card" style="--card-color:#1a3a4a">
+      <div class="proyecto-card__image"><div class="proyecto-card__placeholder"><span>C</span></div></div>
+      <div class="proyecto-card__info">
+        <span class="proyecto-card__cat">UI/UX + Web</span>
+        <h3 class="proyecto-card__title">Consultora Nexo</h3>
+      </div>
+    </div>
+  </div>
+  <p class="portafolio__note">* Proyectos de muestra — ¡el tuyo podría ser el próximo!</p>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="contacto__inner">
+    <div class="contacto__left">
+      <span class="section-tag">Contáctanos</span>
+      <h2 class="section-title">¿Listo para <em>empezar</em>?</h2>
+      <p class="contacto__text">Cuéntanos sobre tu proyecto y te respondemos en menos de 24 horas. Sin compromisos, solo una conversación.</p>
+      <div class="contacto__details">
+        <a href="mailto:hola@arbriza.com" class="contacto__link">hola@arbriza.com</a>
+        <a href="#" class="contacto__link">@arbriza</a>
+      </div>
+    </div>
+    <div class="contacto__right">
+      <div id="formContainer">
+        <div class="form">
+          <div class="form__group">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" type="text" placeholder="Tu nombre" />
+          </div>
+          <div class="form__group">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="tu@email.com" />
+          </div>
+          <div class="form__group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" rows="5" placeholder="Cuéntanos sobre tu proyecto..."></textarea>
+          </div>
+          <button class="btn btn--primary btn--full" onclick="sendForm()">Enviar mensaje →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__inner">
+    <span class="footer__logo">arbriza<span>.</span></span>
+    <p class="footer__copy">© 2025 Arbriza. Hecho con cuidado.</p>
+    <div class="footer__links">
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('navbar--scrolled', window.scrollY > 40);
+});
+
+// Burger menu
+let menuOpen = false;
+function toggleMenu() {
+  menuOpen = !menuOpen;
+  const links = document.getElementById('navLinks');
+  const b1 = document.getElementById('b1');
+  const b2 = document.getElementById('b2');
+  const b3 = document.getElementById('b3');
+  links.classList.toggle('open', menuOpen);
+  b1.classList.toggle('open', menuOpen);
+  b2.classList.toggle('open', menuOpen);
+  b3.classList.toggle('open', menuOpen);
+}
+function closeMenu() {
+  menuOpen = false;
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('b1').classList.remove('open');
+  document.getElementById('b2').classList.remove('open');
+  document.getElementById('b3').classList.remove('open');
+}
+
+// Form submit
+function sendForm() {
+  const nombre = document.getElementById('nombre').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const mensaje = document.getElementById('mensaje').value.trim();
+  if (!nombre || !email || !mensaje) { alert('Por favor completa todos los campos.'); return; }
+  document.getElementById('formContainer').innerHTML = `
+    <div class="form__success">
+      <span class="form__success-icon">✓</span>
+      <h3>¡Mensaje enviado!</h3>
+      <p>Te contactaremos pronto.</p>
+    </div>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "arbriza",
+  "version": "1.0.0",
+  "description": "Proyecto inicial con React + Tailwind CSS (Vite).",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PabloBrito12/Arbriza.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/PabloBrito12/Arbriza/issues"
+  },
+  "homepage": "https://github.com/PabloBrito12/Arbriza#readme",
+  "dependencies": {
+    "framer-motion": "^12.34.2",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.18",
+    "autoprefixer": "^10.4.24",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.18",
+    "vite": "^7.3.1"
+  }
+}
