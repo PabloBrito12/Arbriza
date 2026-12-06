@@ -1,34 +1,33 @@
 import Reveal from '../common/Reveal'
 
 const pillars = [
-  ['Qué hacemos', 'Diseñamos y desarrollamos sitios web, landing pages, tiendas en línea y soluciones digitales.'],
-  ['Filosofía', 'Cada negocio es distinto. Partimos de tu marca y tus objetivos, no de una plantilla.'],
-  ['Visión', 'Crecer como un estudio digital desde El Salvador con proyección internacional.'],
+  ['Estrategia', 'Empezamos por entender tu negocio, tus clientes y lo que necesitas lograr.'],
+  ['Diseño', 'Creamos una experiencia clara, coherente con tu marca y sencilla de usar.'],
+  ['Tecnología', 'Desarrollamos soluciones actuales, rápidas y preparadas para crecer contigo.'],
 ]
-const diff = ['Atención personalizada', 'Diseño estratégico', 'Desarrollo moderno', 'Comunicación durante el proyecto']
+const values = ['Atención cercana', 'Diseño con propósito', 'Desarrollo a medida', 'Acompañamiento de principio a fin']
 
 export default function Intro() {
   return (
-    <section id="nosotros" className="px-6 py-28 md:px-12">
-      <Reveal className="max-w-5xl">
-        <p className="mb-5 text-sm uppercase tracking-[0.3em] text-violet">Nosotros</p>
-        <h2 className="font-serif text-4xl leading-tight md:text-6xl">El futuro de una marca también se construye en digital.</h2>
-        <p className="mt-8 max-w-2xl text-lg text-paper/65">
-          Hoy muchas personas conocen un negocio primero en internet. Una presencia digital cuidada comunica profesionalismo y facilita que tus clientes te encuentren y te contacten.
-        </p>
-      </Reveal>
-      <div className="mt-20 grid gap-12 md:grid-cols-12">
-        <Reveal className="md:col-span-5">
-          <p className="font-serif text-3xl leading-snug">Somos un estudio digital que combina estrategia, diseño y tecnología para transformar ideas en experiencias digitales significativas.</p>
-          <ul className="mt-8 flex flex-wrap gap-2">{diff.map((d) => <li key={d} className="rounded-full border border-white/15 px-4 py-2 text-sm text-paper/75">{d}</li>)}</ul>
+    <section id="nosotros" className="px-6 py-24 md:px-12 md:py-32">
+      <div className="section-shell">
+        <Reveal className="max-w-6xl">
+          <p className="mb-5 inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.3em] text-cyan"><img src="/icons/logo_cian.svg" alt="" aria-hidden="true" className="section-mark" />Digital experiences</p>
+          <h2 className="text-[clamp(2.5rem,6vw,5.8rem)] font-medium leading-[1.03] tracking-[-.065em]">Transformamos ideas y negocios en experiencias digitales que conectan <span className="intro-statement">marcas con personas.</span></h2>
         </Reveal>
-        <div className="space-y-8 md:col-span-6 md:col-start-7">
-          {pillars.map(([t, d], i) => (
-            <Reveal key={t} delay={i * 0.1} className="border-t border-white/10 pt-6">
-              <h3 className="mb-2 text-sm uppercase tracking-widest text-paper/40">{t}</h3>
-              <p className="text-paper/80">{d}</p>
-            </Reveal>
-          ))}
+        <div className="mt-16 grid gap-12 border-t border-white/10 pt-8 md:mt-24 md:grid-cols-12 md:gap-8">
+          <Reveal className="md:col-span-4">
+            <p className="text-lg leading-relaxed text-white/70">Somos un estudio digital de El Salvador con visión internacional. Trabajamos de cerca contigo para convertir una buena idea en una presencia digital que tenga sentido para tu negocio.</p>
+            <ul className="mt-7 flex flex-wrap gap-2">{values.map((value) => <li key={value} className="rounded-full border border-white/15 px-3.5 py-2 text-xs text-white/75">{value}</li>)}</ul>
+          </Reveal>
+          <div className="md:col-span-7 md:col-start-6">
+            {pillars.map(([title, description], i) => (
+              <Reveal key={title} delay={i * 0.08} className="grid grid-cols-[56px_1fr] gap-4 border-b border-white/10 py-5 first:pt-0">
+                <span className="text-sm font-semibold text-cyan">0{i + 1}</span>
+                <div><h3 className="mb-2 text-lg font-semibold">{title}</h3><p className="max-w-xl leading-relaxed text-white/60">{description}</p></div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

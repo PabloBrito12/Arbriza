@@ -1,28 +1,32 @@
-import { email, nav, services, socials } from '../../data/content'
-import isotipo from '../../assets/isotipo.svg'
+import { email, nav, socials } from '../../data/content'
+
+const logo = '/icons/logo_blanco.svg'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 px-6 py-16 md:px-12">
-      <div className="grid gap-12 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <img src={isotipo} alt="Arbriza" className="mb-5 h-9 w-auto" />
-          <p className="max-w-sm text-paper/60">Estudio digital que transforma ideas y negocios en experiencias digitales que conectan marcas con personas.</p>
-          {email && <a href={`mailto:${email}`} className="mt-4 inline-block text-violet">{email}</a>}
+    <footer className="border-t border-white/10 px-6 py-12 md:px-12 md:py-16">
+      <div className="section-shell">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
+          <div className="md:col-span-5">
+            <a href="/#inicio" aria-label="Arbriza, volver al inicio" className="brand-lockup inline-flex items-center gap-3 text-xl font-extrabold tracking-[-.07em]"><img src={logo} alt="" className="h-8 w-auto" />arbriza<span className="brand-dot">.</span></a>
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-white/60">Transformamos ideas y negocios en experiencias digitales que conectan marcas con personas.</p>
+            <p className="mt-5 text-xs font-semibold uppercase tracking-[.16em] text-white/65">Design. Develop. Grow.</p>
+          </div>
+          <div className="md:col-span-2 md:col-start-7">
+            <h2 className="mb-4 text-xs font-bold uppercase tracking-[.18em] text-white/60">Explorar</h2>
+            <ul className="space-y-2.5 text-sm">{nav.map(([label, href]) => <li key={href}><a href={href} className="transition-colors hover:text-cyan">{label}</a></li>)}</ul>
+          </div>
+          <div className="md:col-span-3">
+            <h2 className="mb-4 text-xs font-bold uppercase tracking-[.18em] text-white/60">Hablemos</h2>
+            <a href={`mailto:${email}`} className="text-sm font-semibold transition-colors hover:text-cyan">{email}</a>
+            <div className="mt-4 flex gap-4 text-sm">{socials.map((social) => <a key={social.href} href={social.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-white/65 transition-colors hover:text-cyan"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" /></svg>{social.label}</a>)}</div>
+          </div>
         </div>
-        <div>
-          <h2 className="mb-4 text-sm uppercase tracking-widest text-paper/40">Navegación</h2>
-          <ul className="space-y-2">{nav.map(([l, id]) => <li key={id}><a href={`#${id}`} className="hover:text-violet">{l}</a></li>)}</ul>
-        </div>
-        <div>
-          <h2 className="mb-4 text-sm uppercase tracking-widest text-paper/40">Servicios</h2>
-          <ul className="space-y-2 text-paper/70">{services.map((s) => <li key={s.t}>{s.t}</li>)}</ul>
-          {socials.length > 0 && (
-            <ul className="mt-6 flex gap-4">{socials.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noreferrer" className="hover:text-violet">{s.label}</a></li>)}</ul>
-          )}
+        <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-white/10 pt-5 text-xs text-white/60">
+          <p>© {new Date().getFullYear()} Arbriza Agency. Todos los derechos reservados.</p>
+          <a href="/#inicio" className="transition-colors hover:text-cyan">Volver arriba</a>
         </div>
       </div>
-      <p className="mt-14 text-sm text-paper/40">© {new Date().getFullYear()} Arbriza Agency. Todos los derechos reservados. · Política de privacidad (pendiente)</p>
     </footer>
   )
 }

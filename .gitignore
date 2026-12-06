@@ -3,3 +3,5 @@ dist
 .env
 .env.local
 .vercel
+vite-dev.log
+vite-dev.err.log

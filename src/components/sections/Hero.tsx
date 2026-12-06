@@ -1,35 +1,59 @@
-import { motion, useScroll, useTransform } from 'motion/react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
 
-const words = 'Ideas que merecen existir en grande.'.split(' ')
+const Logo3D = lazy(() => import('./Logo3D'))
 
 export default function Hero() {
-  const { scrollY } = useScroll()
-  const y = useTransform(scrollY, [0, 800], [0, 90])
+  const ref = useRef<HTMLElement>(null)
+  const reduceMotion = useReducedMotion()
+  const [load3d, setLoad3d] = useState(false)
+  const isInView = useInView(ref, { once: false, amount: 0.25 })
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const scale = useSpring(useTransform(scrollYProgress, [0, 0.75, 1], [1, 0.82, 0.68]), { stiffness: 90, damping: 24 })
+  const opacity = useTransform(scrollYProgress, [0, 0.72, 1], [1, 0.72, 0.08])
+
+  useEffect(() => {
+    if (reduceMotion) return
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    if (connection?.saveData || connection?.effectiveType === '2g' || connection?.effectiveType === 'slow-2g') return
+
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number
+      cancelIdleCallback?: (id: number) => void
+    }
+    if (idleWindow.requestIdleCallback) {
+      const idleId = idleWindow.requestIdleCallback(() => setLoad3d(true), { timeout: 1400 })
+      return () => idleWindow.cancelIdleCallback?.(idleId)
+    }
+    const timer = window.setTimeout(() => setLoad3d(true), 500)
+    return () => window.clearTimeout(timer)
+  }, [reduceMotion])
 
   return (
-    <section id="inicio" className="hero relative flex min-h-[92svh] items-end overflow-hidden px-6 pb-12 pt-32 md:px-12 md:pb-16">
-      <video className="hero__video" autoPlay muted loop playsInline aria-hidden="true">
-        <source src="https://videos.pexels.com/video-files/3130284/3130284-hd_1920_1080_30fps.mp4" type="video/mp4" />
-      </video>
-      <div className="hero__shade" />
-      <motion.div style={{ y }} className="hero__content relative z-10 w-full">
-        <p className="mb-6 text-sm uppercase tracking-[0.3em] text-white/75">Arbriza — Estudio digital independiente</p>
-        <h1 className="max-w-6xl font-serif text-[clamp(3.4rem,10vw,9.5rem)] leading-[.88] tracking-[-.065em] text-white">
-          {words.map((w, i) => (
-            <span key={i} className="mr-[0.22em] inline-block overflow-hidden align-bottom">
-              <motion.span className="inline-block" initial={{ y: '110%' }} animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 0.1 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}>{w}</motion.span>
-            </span>
-          ))}
-        </h1>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 1 }} className="mt-8 max-w-xl text-lg text-white/75 md:text-xl">
-          Diseñamos y desarrollamos experiencias digitales para marcas con algo que decir.
-        </motion.p>
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 1 }} className="mt-10 flex flex-wrap gap-4">
-          <a href="#proyectos" className="rounded-full border border-white/50 px-7 py-3.5 font-semibold text-white transition hover:bg-white hover:text-ink">Ver proyectos</a>
-          <a href="#contacto" className="rounded-full bg-[#d7ff64] px-7 py-3.5 font-semibold text-ink transition hover:bg-white">Hablemos</a>
+    <section ref={ref} id="inicio" className={`hero relative flex min-h-[100svh] items-center justify-center overflow-hidden px-6 pb-16 pt-28 md:px-12 md:py-24 ${isInView ? 'hero--active' : ''}`}>
+      <div className="hero__atmosphere" aria-hidden="true"><span className="hero__light-trail hero__light-trail--one" /><span className="hero__light-trail hero__light-trail--two" /></div>
+      <motion.div className="hero__stage relative z-10 flex w-full flex-col items-center text-center" style={reduceMotion ? undefined : { scale, opacity }}>
+        <motion.div
+          className="hero__mark-wrap"
+          initial={false}
+          animate={reduceMotion ? { opacity: 1, scale: 1, filter: 'blur(0px)' } : isInView ? { opacity: 1, scale: 1, filter: 'blur(0px)' } : { opacity: 0.12, scale: 0.84, filter: 'blur(16px)' }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+          role="img"
+          aria-label="Isotipo tridimensional de Arbriza"
+        >
+          {load3d && !reduceMotion ? (
+            <Suspense fallback={<img className="hero__fallback" src="/icons/logo_blanco.svg" alt="" fetchPriority="high" />}>
+              <Logo3D active={isInView} reducedMotion={false} />
+            </Suspense>
+          ) : <img className="hero__fallback" src="/icons/logo_blanco.svg" alt="" fetchPriority="high" />}
         </motion.div>
-        <div className="mt-20 flex items-end justify-between border-t border-white/25 pt-4 text-xs uppercase tracking-[.2em] text-white/65"><span>El Salvador · Trabajamos en todas partes</span><a href="#nosotros" className="hidden md:block">Desliza para explorar ↓</a><span>01 / 04</span></div>
+
+        <motion.div className="hero__message" initial={false} animate={reduceMotion ? { opacity: 1, y: 0 } : isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }} transition={reduceMotion ? { duration: 0 } : { duration: 0.65, delay: isInView ? 0.38 : 0 }}>
+          <p className="hero__kicker mb-5 text-[.65rem] font-semibold uppercase tracking-[0.25em]">Agencia digital · El Salvador</p>
+          <h1 className="text-[clamp(2rem,3.4vw,3.35rem)] font-semibold leading-[1.04] tracking-[-.065em] text-white">Experiencias digitales.<br /><span className="hero__headline-accent">Más allá de lo esperado.</span></h1>
+          <p className="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-white/65 md:text-base">Transformamos ideas en experiencias digitales memorables.</p>
+          <a href="/contacto" className="hero__primary mt-8 inline-flex rounded-sm px-6 py-3.5 text-sm font-bold transition">Creemos algo juntos</a>
+        </motion.div>
       </motion.div>
     </section>
   )
