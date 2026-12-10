@@ -9,11 +9,11 @@ export const socials: { label: string; href: string }[] = [
 ]
 
 export const services = [
-  { t: 'Diseño y desarrollo web', d: 'Sitios a medida, pensados desde tu marca y construidos con tecnología moderna.', b: 'Una presencia digital que transmite confianza.', s: 'md:col-span-2 md:row-span-2' },
-  { t: 'Landing pages', d: 'Páginas enfocadas en un objetivo: captar contactos, reservas o ventas.', b: 'Un recorrido claro que invita a actuar.', s: '' },
-  { t: 'E-commerce', d: 'Tiendas en línea con catálogo, carrito y una experiencia de compra cuidada.', b: 'Vende tus productos en tu propio espacio.', s: '' },
-  { t: 'Soluciones digitales a medida', d: 'Herramientas y funcionalidades ajustadas a cómo trabaja tu negocio.', b: 'Procesos más simples y menos tareas manuales.', s: 'md:col-span-2' },
-  { t: 'Mantenimiento y optimización', d: 'Actualizaciones, mejoras de rendimiento y soporte continuo.', b: 'Un sitio que sigue evolucionando.', s: '' },
+  { t: 'Diseño y desarrollo web', d: 'Sitios a medida, pensados desde tu marca y construidos con tecnología moderna.', b: 'Una presencia digital que transmite confianza.', s: 'md:col-span-7 md:row-span-2' },
+  { t: 'Landing pages', d: 'Páginas enfocadas en un objetivo: captar contactos, reservas o ventas.', b: 'Un recorrido claro que invita a actuar.', s: 'md:col-span-5' },
+  { t: 'E-commerce', d: 'Tiendas en línea con catálogo, carrito y una experiencia de compra cuidada.', b: 'Vende tus productos en tu propio espacio.', s: 'md:col-span-5' },
+  { t: 'Soluciones digitales a medida', d: 'Herramientas y funcionalidades ajustadas a cómo trabaja tu negocio.', b: 'Procesos más simples y menos tareas manuales.', s: 'md:col-span-7' },
+  { t: 'Mantenimiento y optimización', d: 'Actualizaciones, mejoras de rendimiento y soporte continuo.', b: 'Un sitio que sigue evolucionando.', s: 'md:col-span-5' },
 ]
 
 export const projects = [

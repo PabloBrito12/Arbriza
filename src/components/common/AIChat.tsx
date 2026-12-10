@@ -12,8 +12,11 @@ export default function AIChat() {
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
   const bottomRef = useRef<HTMLDivElement>(null)
+  const suggestions = ['¿Qué servicios ofrecen?', 'Quiero una landing page', '¿Cómo cotizan un proyecto?']
 
-  useEffect(() => bottomRef.current?.scrollIntoView({ behavior: 'smooth' }), [messages, sending, open])
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages, sending, open])
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
@@ -29,9 +32,26 @@ export default function AIChat() {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: next.slice(-8) }),
       })
-      const data = await response.json()
-      if (!response.ok || typeof data.reply !== 'string') throw new Error(data.error === 'CHAT_NOT_CONFIGURED' ? 'El chat aún no está configurado. Escríbenos por el formulario.' : 'No pudimos responder. Inténtalo de nuevo en un momento.')
-      setMessages((current) => [...current, { role: 'assistant', content: data.reply }])
+      const raw = await response.text()
+      let data: { reply?: string; error?: string } = {}
+      try {
+        data = raw ? JSON.parse(raw) : {}
+      } catch {
+        data = {}
+      }
+      const reply = data.reply
+      if (!response.ok || typeof reply !== 'string') {
+        const messages: Record<string, string> = {
+          CHAT_NOT_CONFIGURED: 'El asistente aún no está conectado. Puedes escribirnos por el formulario.',
+          CHAT_UPSTREAM_ERROR: 'El proveedor de IA no pudo responder. Inténtalo nuevamente en un momento.',
+          CHAT_EMPTY_RESPONSE: 'Recibimos una respuesta vacía. Inténtalo de nuevo.',
+          CHAT_UNAVAILABLE: 'La conexión tardó demasiado. Inténtalo nuevamente.',
+          RATE_LIMITED: 'Has enviado muchos mensajes seguidos. Espera unos minutos e inténtalo otra vez.',
+          INVALID_REQUEST: 'No pudimos interpretar tu mensaje. Escríbelo de nuevo.',
+        }
+        throw new Error((data.error && messages[data.error]) || 'No pudimos responder. Inténtalo de nuevo en un momento.')
+      }
+      setMessages((current) => [...current, { role: 'assistant', content: reply }])
     } catch (err) {
       setError(err instanceof Error ? err.message : 'No pudimos responder. Inténtalo de nuevo en un momento.')
     } finally {
@@ -41,14 +61,18 @@ export default function AIChat() {
 
   return (
     <div className="fixed bottom-5 right-5 z-50">
-      {open && <section aria-label="Chat con Arbriza" className="mb-3 flex h-[min(70vh,520px)] w-[min(24rem,calc(100vw-2rem))] flex-col border border-white/15 bg-[#111827] shadow-2xl">
-        <header className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-          <div><p className="text-sm font-semibold">Hablemos de tu proyecto</p><p className="mt-0.5 text-xs text-white/55">Asistente de Arbriza</p></div>
-          <button type="button" onClick={() => setOpen(false)} aria-label="Cerrar chat" className="p-2 text-white/65 hover:text-white"><X size={18} /></button>
+      {open && <section aria-label="Chat con Arbriza" className="mb-3 flex h-[min(70vh,560px)] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#111827]/95 shadow-[0_24px_80px_rgba(0,0,0,.45)] backdrop-blur-xl">
+        <header className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-3.5">
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-cyan/15 text-cyan"><MessageCircle size={18} /></span>
+            <div><p className="text-sm font-semibold">Hablemos de tu proyecto</p><p className="mt-0.5 flex items-center gap-1.5 text-xs text-white/55"><span className="h-1.5 w-1.5 rounded-full bg-cyan" />Asistente de Arbriza</p></div>
+          </div>
+          <button type="button" onClick={() => setOpen(false)} aria-label="Cerrar chat" className="rounded-full p-2 text-white/65 transition hover:bg-white/10 hover:text-white"><X size={18} /></button>
         </header>
-        <div aria-live="polite" className="flex-1 space-y-3 overflow-y-auto p-4">
-          {messages.map((message, index) => <p key={index} className={`max-w-[88%] whitespace-pre-wrap px-3 py-2.5 text-sm leading-relaxed ${message.role === 'user' ? 'ml-auto bg-cyan text-ink' : 'bg-white/8 text-white/85'}`}>{message.content}</p>)}
-          {sending && <p className="text-xs text-white/55">Escribiendo…</p>}
+        <div aria-live="polite" className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+          {messages.map((message, index) => <p key={index} className={`max-w-[88%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${message.role === 'user' ? 'ml-auto rounded-br-md bg-cyan text-ink' : 'rounded-bl-md border border-white/8 bg-white/[0.07] text-white/85'}`}>{message.content}</p>)}
+          {messages.length === 1 && <div className="flex flex-wrap gap-2 pt-1">{suggestions.map((suggestion) => <button key={suggestion} type="button" onClick={() => setInput(suggestion)} className="rounded-full border border-cyan/25 px-3 py-1.5 text-xs text-cyan transition hover:border-cyan hover:bg-cyan/10">{suggestion}</button>)}</div>}
+          {sending && <div className="flex w-fit items-center gap-1.5 rounded-2xl rounded-bl-md border border-white/8 bg-white/[0.07] px-3.5 py-3" aria-label="El asistente está escribiendo"><span className="h-1.5 w-1.5 animate-bounce rounded-full bg-white/50" /><span className="h-1.5 w-1.5 animate-bounce rounded-full bg-white/50 [animation-delay:150ms]" /><span className="h-1.5 w-1.5 animate-bounce rounded-full bg-white/50 [animation-delay:300ms]" /></div>}
           {error && <p role="alert" className="text-xs leading-relaxed text-red-300">{error}</p>}
           <div ref={bottomRef} />
         </div>

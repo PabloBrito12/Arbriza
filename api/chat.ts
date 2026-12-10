@@ -47,16 +47,31 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       method: 'POST', signal: controller.signal,
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || 'gpt-6-luna',
+        model: process.env.OPENAI_MODEL || 'gpt-4.1-mini',
         instructions,
         input: parsed.data.messages,
         max_output_tokens: 240,
         store: false,
       }),
     })
-    if (!upstream.ok) return res.status(502).json({ error: 'CHAT_UPSTREAM_ERROR' })
-    const result = await upstream.json() as { output?: Array<{ content?: Array<{ type?: string; text?: string }> }> }
-    const reply = result.output?.flatMap((item) => item.content ?? []).filter((part) => part.type === 'output_text').map((part) => part.text ?? '').join('').trim()
+    if (!upstream.ok) {
+      const upstreamError = await upstream.json().catch(() => null) as { error?: { code?: string; message?: string } } | null
+      console.error('OpenAI chat error:', upstream.status, upstreamError?.error?.code, upstreamError?.error?.message)
+      return res.status(502).json({ error: 'CHAT_UPSTREAM_ERROR' })
+    }
+    const result = await upstream.json() as {
+      output_text?: string
+      output?: Array<{ content?: Array<{ type?: string; text?: string }> }>
+      error?: { message?: string }
+    }
+    const reply = (
+      result.output_text
+      || result.output?.flatMap((item) => item.content ?? [])
+        .filter((part) => part.type === 'output_text')
+        .map((part) => part.text ?? '')
+        .join('')
+      || ''
+    ).trim()
     if (!reply) return res.status(502).json({ error: 'CHAT_EMPTY_RESPONSE' })
     return res.status(200).json({ reply: reply.slice(0, 4000) })
   } catch {

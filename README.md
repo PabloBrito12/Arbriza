@@ -32,7 +32,7 @@ La API valida los datos, usa un campo honeypot y limita tres envíos por cada di
 
 El aviso guarda una única cookie propia para recordar que se reconoció el aviso; no se usan cookies de analítica ni publicidad. El chat envía los mensajes a la API del servidor y desde allí a OpenAI para generar respuestas. No incluyas información sensible en el chat.
 
-Configura `OPENAI_API_KEY` como variable de entorno de servidor en Vercel para habilitarlo. `OPENAI_MODEL` es opcional y por defecto usa `gpt-6-luna`. La credencial nunca debe llevar el prefijo `VITE_` ni incluirse en el frontend. Los límites de uso del chat están en memoria por instancia; para tráfico sostenido conviene sustituirlos por un limitador compartido.
+Configura `OPENAI_API_KEY` como variable de entorno de servidor en Vercel para habilitarlo. `OPENAI_MODEL` es opcional y por defecto usa `gpt-4.1-mini`. La credencial nunca debe llevar el prefijo `VITE_` ni incluirse en el frontend. Los límites de uso del chat están en memoria por instancia; para tráfico sostenido conviene sustituirlos por un limitador compartido.
 
 Vercel sirve cabeceras de seguridad definidas en `vercel.json`.
 

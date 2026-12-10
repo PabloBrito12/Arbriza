@@ -15,7 +15,7 @@ export default function Services() {
             <p className="max-w-sm leading-relaxed text-white/60">De una primera página a una plataforma digital completa, construimos lo que tu siguiente etapa necesita.</p>
           </div>
         </Reveal>
-        <div className="mt-12 grid auto-rows-[minmax(14rem,auto)] gap-3 md:mt-16 md:grid-cols-4 md:gap-4">
+        <div className="mt-12 grid auto-rows-[minmax(15rem,auto)] gap-3 md:mt-16 md:grid-cols-12 md:gap-4">
           {services.map((service, i) => (
             <Reveal key={service.t} delay={i * 0.06} className={service.s}>
               <article className="group relative flex h-full min-h-[250px] flex-col justify-between overflow-hidden border border-white/10 bg-navy/55 p-6 transition-colors duration-500 hover:border-cyan/50 hover:bg-navy md:p-7">

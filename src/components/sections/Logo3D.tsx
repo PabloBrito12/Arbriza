@@ -170,7 +170,11 @@ export default function Logo3D({ active, reducedMotion }: { active: boolean; red
           const colorPhase = (time / 17) % 1
           const colorPosition = colorPhase * (colorStops.length - 1)
           const colorIndex = Math.min(Math.floor(colorPosition), colorStops.length - 2)
-          currentColor.copy(colorStops[colorIndex]).lerp(colorStops[colorIndex + 1], colorPosition - colorIndex)
+          const startColor = colorStops[colorIndex] ?? colorStops[0]
+          const endColor = colorStops[colorIndex + 1] ?? startColor
+          if (startColor && endColor) {
+            currentColor.copy(startColor).lerp(endColor, colorPosition - colorIndex)
+          }
           faceMaterial.color.copy(currentColor)
           faceMaterial.emissive.copy(animatedBlue).multiplyScalar(0.08 + 0.3 * colorPhase)
           edgeMaterial.color.copy(currentColor).lerp(animatedBlue, 0.34)
