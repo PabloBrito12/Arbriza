@@ -104,7 +104,9 @@ footer .text-paper\/60, footer .text-paper\/70 { color: rgb(255 255 255 / 68%); 
   .hero__light-trail { width: 90vw; }
   .hero__headline-accent { color: #d6d7ff; }
   .hero__edition { bottom: 1.5rem; font-size: .52rem; }
-  .project-card__art { min-height: 300px; }
+  .project-card { display: block; min-width: 0; }
+  .project-card__art { width: 100%; min-width: 0; height: clamp(260px, 74vw, 320px); min-height: 0; aspect-ratio: auto; padding: 18px; }
+  .project-card__meta { flex-wrap: wrap; gap: .5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
